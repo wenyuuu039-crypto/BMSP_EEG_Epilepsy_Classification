@@ -1,4 +1,3 @@
-# BMSP_EEG_Epilepsy_Classification
 # README: EEG Epilepsy Classification
 Project: Binary Classification of Epileptic Seizures from EEG Signals
 Environment: MATLAB R2022b
