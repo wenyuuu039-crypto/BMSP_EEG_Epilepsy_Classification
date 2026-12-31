@@ -32,7 +32,7 @@ The Epileptic Seizure Recognition Dataset is used.
 5. Quantitative results are printed in the Command Window. Eight figures will be generated automatically.
 
 ## Experimental Results
-Loaded: 11500 segments, 178 samples per segment
+```Loaded: 11500 segments, 178 samples per segment
 Seizure samples: 2300    Non-seizure samples: 9200
 Seizure ratio: 0.2000
 
@@ -48,7 +48,7 @@ F1-score:    0.9212
 AUC:         0.9909
 Confusion Matrix (rows=true, cols=pred):
 1780          60
-16         444
+16         444```
 
 ## Output Figures
 1. Class distribution of the full dataset
