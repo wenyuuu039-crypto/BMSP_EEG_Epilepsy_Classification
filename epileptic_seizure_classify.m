@@ -25,7 +25,7 @@ fprintf('Seizure samples: %d    Non-seizure samples: %d\n', ...
     cnt_seizure, cnt_non);
 fprintf('Seizure ratio: %.4f\n', cnt_seizure / numel(Y_all));
 
-% 二分类标签：1 = Seizure, 2~5 = Non-seizure
+% Binary label: 1 = Seizure, 2~5 = Non-seizure
 Y_bin_num = double(Y_all == 1);
 Y_bin = categorical(Y_bin_num, [0 1], {'Non-seizure','Seizure'});
 
@@ -37,17 +37,17 @@ for i = 1:size(X_all,1)
 end
 
 %% ========== 3. Feature Extraction from RAW amplitude ==========
-% 课件要求: mean, variance, kurtosis, spectral power, wavelet energy
+% Course requirement: mean, variance, kurtosis, spectral power, wavelet energy
 N = size(X_all,1);
 feat = zeros(N, 5);
 for i = 1:N
-    s = X_all(i,:);                       % 用原始幅值，不先 z-score
+    s = X_all(i,:);                       % Use raw amplitude, no z-score
     mu     = mean(s);
     vari   = var(s);
     kurt   = kurtosis(s);
     fft_s  = abs(fft(s));
     spec_power = mean(fft_s.^2);
-    [c, ~] = wavedec(s, 3, 'db4');        % 需 Wavelet Toolbox
+    [c, ~] = wavedec(s, 3, 'db4');        % Requires Wavelet Toolbox
     wave_energy = sum(c.^2);
 
     feat(i,:) = [mu, vari, kurt, spec_power, wave_energy];
@@ -105,7 +105,7 @@ recall = tp / (tp + fn + eps);
 f1     = 2 * prec * recall / (prec + recall + eps);
 spec   = tn / (tn + fp + eps);
 
-[~, scores] = predict(model, X_test);   % 第二列 = Seizure 概率
+[~, scores] = predict(model, X_test);   % Column 2 = probability of Seizure
 score_seiz = scores(:, 2);
 [Xroc, Yroc, ~, AUC] = perfcurve(Y_test, score_seiz, 'Seizure');
 
